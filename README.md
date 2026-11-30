@@ -54,6 +54,18 @@ at the top (and ← →), **Breed** (a random cross), **Drift** (a new creature
 every four seconds, until stopped), and **Save SVG** / **Save PNG** (the
 drawing as it stands, named after the creature and its recipe).
 
+## Names
+
+Each creature's page also gives it a [Rebus](https://rebus.hylograph.net)
+name: three coloured icons and an alias you can type, *cat-horse-anchor*
+for *Arbor solaris*. Dealt by hash, 4,913 creatures would share 57 names
+between them (the birthday problem). The Wall is a known set, so its names
+are assigned instead (`Rebus.Assign`), and no two are alike. Assigning
+takes seconds, so `make data` does it once and stores the result
+(`Chimera.Data.Names`), and a name never moves. A recipe off the Wall is
+named by hash. The icons are Font Awesome Free (CC BY 4.0), the same shapes
+Quadrat draws.
+
 ## Colour
 
 Palettes are taken from fourteen plates of Ernst Haeckel's *Kunstformen der

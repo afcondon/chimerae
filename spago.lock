@@ -21,6 +21,7 @@
             "ordered-collections",
             "prelude",
             "random",
+            "rebus",
             "refs",
             "strings",
             "tailrec",
@@ -703,7 +704,8 @@
       "hylograph-selection": {
         "path": "../../purescript-hylograph-libs/purescript-hylograph-selection"
       },
-      "hylograph-transitions": "0.1.1"
+      "hylograph-transitions": "0.1.1",
+      "rebus": "0.1.0"
     }
   },
   "packages": {
@@ -1530,6 +1532,17 @@
         "effect",
         "integers",
         "prelude"
+      ]
+    },
+    "rebus": {
+      "type": "registry",
+      "version": "0.1.0",
+      "integrity": "sha256-vkRX1RhQMLL01OQEygJ5lbcFn6Xs9iToXF1i27AHfWc=",
+      "dependencies": [
+        "arrays",
+        "maybe",
+        "prelude",
+        "strings"
       ]
     },
     "refs": {

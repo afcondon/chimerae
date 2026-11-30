@@ -18,6 +18,8 @@ import Chimera.Geometry (Room(..))
 import Chimera.Hierarchy (Node, annotate, depthOf, prune, size)
 import Chimera.Observe (observe)
 import Chimera.Palette (Colouring, colouringFor, css, palettes)
+import Chimera.Name (nameOf)
+import Chimera.Rebus (rebus)
 import Chimera.Recipe (Recipe(..), binomial, breed, every, formsOf, fromSlug, parse, print, recipe, toSlug)
 import Data.Array as Array
 import Data.Int as Int
@@ -202,6 +204,7 @@ renderWall =
 
 renderCreature :: forall m. State -> Recipe -> H.ComponentHTML Action () m
 renderCreature state r@(Recipe inner) =
+  let glyph = nameOf r in
   HH.div [ HP.class_ (HH.ClassName "creature") ]
     [ HH.nav [ HP.class_ (HH.ClassName "creature-nav") ]
         [ HH.button [ HP.class_ (HH.ClassName "nav-step"), HE.onClick \_ -> Step (-1) ] [ HH.text "← previous" ]
@@ -209,7 +212,13 @@ renderCreature state r@(Recipe inner) =
         , HH.button [ HP.class_ (HH.ClassName "nav-step"), HE.onClick \_ -> Step 1 ] [ HH.text "next →" ]
         ]
     , HH.header [ HP.class_ (HH.ClassName "creature-head") ]
-        [ HH.h1_ [ HH.text (binomial r) ]
+        [ HH.div [ HP.class_ (HH.ClassName "names") ]
+            [ HH.h1_ [ HH.text (binomial r) ]
+            , HH.div [ HP.class_ (HH.ClassName "rebus-name") ]
+                [ rebus 30.0 glyph
+                , HH.span [ HP.class_ (HH.ClassName "alias") ] [ HH.text glyph.alias ]
+                ]
+            ]
         , HH.div [ HP.class_ (HH.ClassName "steps") ]
             [ HH.button [ HP.class_ (HH.ClassName "breed"), HE.onClick \_ -> Breed ] [ HH.text "Breed" ]
             , HH.button [ HP.class_ (HH.ClassName (if isJust state.drift then "drift on" else "drift")), HE.onClick \_ -> ToggleDrift ] [ HH.text (if isJust state.drift then "Stop drifting" else "Drift") ]

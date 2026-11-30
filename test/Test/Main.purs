@@ -10,6 +10,9 @@ module Test.Main (main) where
 import Prelude
 
 import Chimera.Body (Body, grow)
+import Chimera.Data.Names as Stored
+import Chimera.Data.RebusIcons (iconOf)
+import Chimera.Name (nameOf)
 import Chimera.Data.Flare (flare)
 import Chimera.Data.Libraries (libraries)
 import Chimera.Form (Form(..), forms, name)
@@ -20,10 +23,10 @@ import Chimera.Recipe (Recipe, every, fromSlug, parse, print, recipe, toSlug)
 import Data.Array as Array
 import Data.Foldable (for_)
 import Data.Map as Map
-import Data.Maybe (Maybe(..))
+import Data.Maybe (Maybe(..), isNothing)
 import Data.Set as Set
 import Data.String (Pattern(..), lastIndexOf, take)
-import Data.Tuple (Tuple(..))
+import Data.Tuple (Tuple(..), fst)
 import Effect (Effect, foreachE)
 import Effect.Console (log)
 import Effect.Exception (throw)
@@ -60,6 +63,17 @@ main = do
     for_ (Array.take 120 (wall <> deep)) \r -> do
       let these = keysOf r
       when (these.marks /= first.marks || these.links /= first.links) (fail ("keys differ for " <> print r))
+
+  log "every creature on the wall has a stored three-icon name of its own"
+  let
+    aliases = (_.alias <<< nameOf) <$> wall
+    storedKeys = Set.fromFoldable (fst <$> Stored.names)
+  when (Set.size (Set.fromFoldable aliases) /= Array.length wall) (fail "two creatures share a name")
+  when (storedKeys /= Set.fromFoldable (toSlug <$> wall)) (fail "the stored names are not the wall's")
+  foreachE wall \r -> do
+    let glyph = nameOf r
+    when (Array.length glyph.icons /= 3) (fail ("not three icons for " <> print r))
+    when (Array.any (\painted -> isNothing (iconOf painted.icon)) glyph.icons) (fail ("an icon with no shape for " <> print r))
 
   count <- Ref.read failures
   if count == 0 then log "all passed" else throw (show count <> " failures")

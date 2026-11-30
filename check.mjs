@@ -143,12 +143,15 @@ try {
 
   console.log("previous, all, next, and the keys");
   const at = await page.evaluate(() => location.hash);
+  const nameHere = await page.evaluate(() => ({ icons: document.querySelectorAll(".creature-head .rebus svg path").length, alias: document.querySelector(".rebus-name .alias")?.textContent }));
+  expect(nameHere.icons === 3 && /^[a-z]+-[a-z]+-[a-z]+$/.test(nameHere.alias || ""), `the creature wears a three-icon rebus (${nameHere.alias})`);
   await page.click(".creature-nav .nav-step:last-child");
   await pause(1300);
   const nexted = await page.evaluate(() => location.hash);
   await page.click(".creature-nav .nav-step:first-child");
   await pause(1300);
   expect(nexted !== at && (await page.evaluate(() => location.hash)) === at, "next, then previous, comes back");
+  expect((await page.evaluate(() => document.querySelector(".rebus-name .alias")?.textContent)) === nameHere.alias, "and comes back to its own name");
   await page.keyboard.press("ArrowRight");
   await pause(1300);
   expect((await page.evaluate(() => location.hash)) === nexted, "→ steps to the next creature");
