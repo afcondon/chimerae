@@ -71,7 +71,14 @@ grow colouring recipe root room =
       below' = formAt recipe (n.depth + 1)
       inscribed = splitsByLength form && takes below' /= grants form
       weights = n.children <#> \(Node child) -> if inscribed then sqrt child.value else child.value
-      made = cut form { room: received, levels: n.height + 1, depth: n.depth, weights }
+      -- Rows are set where a form's zone begins, by the height below it, and
+      -- shared by everything in the zone: a child has one row fewer than its
+      -- parent. Counting each node's own height instead put a leaf and its
+      -- branching sibling on different rows, and their links crossed.
+      levels = case parent of
+        Just above | above.form == form -> max 1 (above.levels - 1)
+        _ -> n.height + 1
+      made = cut form { room: received, levels, depth: n.depth, weights }
       mark =
         { key: n.key
         , name: n.name
@@ -96,7 +103,7 @@ grow colouring recipe root room =
       link = case parent of
         Nothing -> []
         Just above -> [ linkFrom above.style above.anchor made.anchor n.key ]
-      here = { form, style: made.link, anchor: made.anchor }
+      here = { form, style: made.link, anchor: made.anchor, levels }
       below = Array.zipWith (go (Just here)) n.children made.rooms
     in
       { marks: [ mark ] <> Array.concatMap _.marks below
