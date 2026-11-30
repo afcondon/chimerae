@@ -1,0 +1,6 @@
+output/
+.spago/
+node_modules/
+public/bundle.js
+docs/screenshots/
+.DS_Store

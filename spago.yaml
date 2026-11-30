@@ -1,0 +1,51 @@
+workspace:
+  packageSet:
+    registry: 80.8.0
+  extraPackages:
+    # The ecosystem libraries the chimerae dog-food, from their sibling
+    # checkouts, so a fix made in a library is what this builds against.
+    hylograph-selection:
+      path: ../../purescript-hylograph-libs/purescript-hylograph-selection
+    hylograph-layout:
+      path: ../../purescript-hylograph-libs/purescript-hylograph-layout
+    # Published after package set 80.8.0 was cut (as in the Zoo).
+    hylograph-graph: "0.3.1"
+    hylograph-transitions: "0.1.1"
+
+package:
+  name: chimerae
+  description: "Chimerae: hierarchies drawn in a different form at each level, with HATS"
+  dependencies:
+    - aff
+    - arrays
+    - datetime
+    - effect
+    - foldable-traversable
+    - halogen
+    - hylograph-layout
+    - hylograph-selection
+    - integers
+    - maybe
+    - numbers
+    - ordered-collections
+    - newtype
+    - now
+    - prelude
+    - random
+    - refs
+    - strings
+    - tuples
+    - tailrec
+    - web-dom
+    - web-events
+    - web-uievents
+    - web-html
+  test:
+    main: Test.Main
+    dependencies:
+      - console
+      - exceptions
+  bundle:
+    module: Chimera.Main
+    outfile: public/bundle.js
+    platform: browser
