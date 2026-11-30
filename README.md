@@ -1,5 +1,7 @@
 # Chimerae
 
+**Visit it at [chimerae.hylograph.net](https://chimerae.hylograph.net).**
+
 A hierarchy drawn in a different form at each level: a tree whose branches end
 in sunbursts, circle packing whose bubbles hold icicles, a necklace of bar
 charts. The wall holds every chimera of seventeen forms (4,913 of them),
@@ -92,4 +94,6 @@ hylograph-selection (HATS) and hylograph-layout are built from their sibling
 checkouts (`spago.yaml`), so this needs `purescript-hylograph-libs/` beside
 `purescript-hylograph-showcases/`.
 
-The site is static: serve `public/`.
+The site is static: serve `public/`. It is deployed from
+`cloudflare-sites/chimerae/` to the Cloudflare Pages project
+`hylograph-chimerae`.
