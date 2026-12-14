@@ -697,13 +697,9 @@
       }
     },
     "extra_packages": {
-      "hylograph-graph": "0.3.1",
-      "hylograph-layout": {
-        "path": "../../purescript-hylograph-libs/purescript-hylograph-layout"
-      },
-      "hylograph-selection": {
-        "path": "../../purescript-hylograph-libs/purescript-hylograph-selection"
-      },
+      "hylograph-graph": "0.3.2",
+      "hylograph-layout": "0.7.0",
+      "hylograph-selection": "0.8.0",
       "hylograph-transitions": "0.1.1",
       "rebus": "0.1.0"
     }
@@ -1192,8 +1188,8 @@
     },
     "hylograph-graph": {
       "type": "registry",
-      "version": "0.3.1",
-      "integrity": "sha256-T0HDWtlXScHC4AHsMsM5VPIBlvdWRaY02w1wOYvcT54=",
+      "version": "0.3.2",
+      "integrity": "sha256-j8zZNmuSzYWxPlHaO7DQaqKb0ehNAQK+nDgTuGXw7p4=",
       "dependencies": [
         "arrays",
         "either",
@@ -1211,8 +1207,9 @@
       ]
     },
     "hylograph-layout": {
-      "type": "local",
-      "path": "../../purescript-hylograph-libs/purescript-hylograph-layout",
+      "type": "registry",
+      "version": "0.7.0",
+      "integrity": "sha256-Mg/j92GRocaMhv0/HuIg2eEJ02X36aI6C+RoNcXfOHs=",
       "dependencies": [
         "arrays",
         "either",
@@ -1234,12 +1231,14 @@
       ]
     },
     "hylograph-selection": {
-      "type": "local",
-      "path": "../../purescript-hylograph-libs/purescript-hylograph-selection",
+      "type": "registry",
+      "version": "0.8.0",
+      "integrity": "sha256-Gqnwdr+DyQqmoGtql9ixEesrVJihWO7l+acBTAnfpMI=",
       "dependencies": [
         "arrays",
         "colors",
         "contravariant",
+        "control",
         "datetime",
         "effect",
         "either",
