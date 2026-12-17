@@ -698,7 +698,7 @@
     },
     "extra_packages": {
       "hylograph-graph": "0.3.2",
-      "hylograph-layout": "0.7.0",
+      "hylograph-layout": "0.7.1",
       "hylograph-selection": "0.8.0",
       "hylograph-transitions": "0.1.1",
       "rebus": "0.1.0"
@@ -1208,8 +1208,8 @@
     },
     "hylograph-layout": {
       "type": "registry",
-      "version": "0.7.0",
-      "integrity": "sha256-Mg/j92GRocaMhv0/HuIg2eEJ02X36aI6C+RoNcXfOHs=",
+      "version": "0.7.1",
+      "integrity": "sha256-/PH/d6d0J5DOLFXNMT46qL/J2gkT8lCsdasJnCvpJDs=",
       "dependencies": [
         "arrays",
         "either",
